@@ -1,0 +1,15 @@
+name: Zipline trial
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  trial:
+    runs-on: zipline
+    steps:
+      - uses: actions/checkout@v4
+      - run: uname -a
+      - run: nproc
+      - run: free -h
+      - run: echo zipline-ok
