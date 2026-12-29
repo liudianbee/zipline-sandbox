@@ -1,0 +1,28 @@
+name: Chart samples
+
+# 手动触发：仓库 Actions 页 -> Chart samples -> Run workflow
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: zipline
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install CJK fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+
+      - name: Install Python deps
+        run: pip install matplotlib numpy pillow
+
+      - name: Render samples
+        run: python3 render_samples.py out
+
+      - name: Upload samples
+        uses: actions/upload-artifact@v4
+        with:
+          name: chart-samples
+          path: out/
